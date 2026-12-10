@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-143928-ECFD-KrizekA245786IntegralityGcdRecord",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Suppose $n$ is a positive integer and $k(n)$ is an integer. Must the following inequality hold for every positive integer $m<n$?\n$$\n\\gcd(\\sigma(n),n)>\\gcd(\\sigma(m),m)\n$$",
+          "title": "Jaroslav Krizek’s OEIS A245786 conjecture on greatest common divisor records",
+          "value": "The conjecture links integrality of an expression involving two divisor functions to strict records of a greatest common divisor."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数且 $k(n)$ 为整数。是否对每个小于 $n$ 的正整数 $m$ 都有下列不等式？\n$$\n\\gcd(\\sigma(n),n)>\\gcd(\\sigma(m),m)\n$$",
+          "title": "Jaroslav Krizek 的 OEIS A245786 最大公约数纪录猜想",
+          "value": "这个猜想把含有两个约数函数的有理式为整数的条件与最大公约数的严格纪录联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "A245786, NAME and COMMENTS, third comment (“Conjecture: Subsequence of A216793.”). The A216793 link in that comment gives the strict gcd record definition. AUTHOR credits Jaroslav Krizek on August 15, 2014.",
+        "path": "README.md",
+        "prior_credit": "Jaroslav Krizek proposed the subsequence conjecture in A245786. Michel Marcus contributed the record sequence A216793 in 2012. The TrureTuring contributors later refuted the full conjecture in the pinned result declaration.",
+        "revision": "b97192815f8b15aaf61ba830daaf63446ddd50fa",
+        "sha256": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2"
+      },
+      "state": "preparing",
+      "target_digest": "1c21aa9113179029ed2230d8259f4d340e546ebdffa470683264501ed9c4be09"
+    }
+  }
 }
