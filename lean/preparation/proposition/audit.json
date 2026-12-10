@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The condition 0 < n excludes zero and includes n = 1, the first term of the sequence in the source.",
+      "clause": "integrality-hypothesis",
+      "conclusion": "The question asks whether every member of A245786 is a member of A216793, in the direction from integrality to the record.",
+      "definitions": "A245786 NAME defines sequence membership by integrality of k(n). Lean equates the rational sum to the rational cast of z.",
+      "dependencies": "The existence quantifier is over Lean integers and the equality takes place in Lean rationals using the imported divisor functions.",
+      "hypotheses": "The outer domain condition and the integrality condition form the antecedent of the implication to the strict record condition.",
+      "nonvacuity": "The OEIS example k(672) = 31 gives an input that satisfies the integrality premise.",
+      "quantifiers": "The clause quantifies over every natural n satisfying 0 < n. For each such n it uses an existential witness z in the integers.",
+      "scope_and_credit": "The NAME and third COMMENTS entry in A245786 give membership and the inclusion attributed to Jaroslav Krizek.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both sums are taken over the single divisor 1, yielding the defined value k(1) = 2.",
+      "clause": "divisor-function-expression",
+      "conclusion": "The sum of n divided by its divisor count and its divisor sum divided by n is the exact rational value tested for integrality.",
+      "definitions": "The zeroth divisor power sum counts positive divisors. The first divisor power sum adds the positive divisors.",
+      "dependencies": "Mathlib ArithmeticFunction.sigma at exponents zero and one provides the two functions, with their values cast to rationals for division.",
+      "hypotheses": "Positivity of n and the divisor 1 ensure that both n and its divisor count are positive, so both quotients are defined.",
+      "nonvacuity": "A245786 gives tau(672) = 24 and sigma(672) = 2016 in the example evaluating k(672) to 31.",
+      "quantifiers": "The divisor functions are used at each positive natural input n, with the same input in both quotients.",
+      "scope_and_credit": "The A245786 NAME states the formula and the first comment links A000005 and A000203 for the two divisor functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no comparison inputs at n = 1. For an admissible m, equality of the gcd values fails the strict comparison.",
+      "clause": "strict-record-conclusion",
+      "conclusion": "The gcd at n must strictly exceed the gcd at m. Lean writes the same comparison with the gcd at m on the left of less-than.",
+      "definitions": "The A216793 NAME in the third-comment link compares the gcd of each input with its own divisor sum.",
+      "dependencies": "The comparison uses Mathlib Nat.gcd and the divisor power sum at exponent one, both on natural numbers.",
+      "hypotheses": "The comparison input m must be positive and strictly smaller than n. The integrality condition applies to n.",
+      "nonvacuity": "The member 672 has smaller positive comparison inputs, so the inner quantifier can have actual instances.",
+      "quantifiers": "For each eligible n the record condition quantifies over every natural m with 0 < m and m < n.",
+      "scope_and_credit": "The record sequence is credited to Michel Marcus. Krizek proposed the inclusion and TrureTuring supplies the later disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "079fd81fbaddc3b8ea007c3b07997de23f3664836fb7baadc2a5c460e0fbd144",
+  "repository": "lean4human/L4H-20261210-143928-ECFD-KrizekA245786IntegralityGcdRecord",
+  "reviewer_operation": "site-review-HQau0u8T92SxWzyYtvu6z5kE3bcVQIPfZjVZs8rJ-MI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A245786 NAME, the comments and the A216793 NAME in the third-comment link establish the complete conjecture. The frozen manuscript and target capture the positive outer domain, the exact rational expression and its integrality, and the strict gcd comparison against every smaller positive integer. The inclusion and lower bound in the fourth and fifth comments are separate assertions.",
+  "source_digest": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2",
+  "target_id": "proposition"
+}

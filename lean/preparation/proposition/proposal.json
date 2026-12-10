@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Suppose $n$ is a positive integer and $k(n)$ is an integer. Must the following inequality hold for every positive integer $m<n$?",
+      "id": "integrality-hypothesis",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    (∃ z : ℤ,\n      (n : ℚ) / (ArithmeticFunction.sigma 0 n : ℚ) +\n        (ArithmeticFunction.sigma 1 n : ℚ) / (n : ℚ) = (z : ℚ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\tau(n)$ count its positive divisors and let $\\sigma(n)$ be their sum. Define\n$$\nk(n)=\\frac{n}{\\tau(n)}+\\frac{\\sigma(n)}{n}\\in\\mathbb{Q}.\n$$",
+      "id": "divisor-function-expression",
+      "lean_fragment": "    (∃ z : ℤ,\n      (n : ℚ) / (ArithmeticFunction.sigma 0 n : ℚ) +\n        (ArithmeticFunction.sigma 1 n : ℚ) / (n : ℚ) = (z : ℚ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $n$ is a positive integer and $k(n)$ is an integer. Must the following inequality hold for every positive integer $m<n$?\n$$\n\\gcd(\\sigma(n),n)>\\gcd(\\sigma(m),m)\n$$",
+      "id": "strict-record-conclusion",
+      "lean_fragment": "    ∀ m : ℕ, 0 < m → m < n →\n      Nat.gcd (ArithmeticFunction.sigma 1 m) m <\n        Nat.gcd (ArithmeticFunction.sigma 1 n) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b97192815f8b15aaf61ba830daaf63446ddd50fa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses both sequence definitions as one universal implication and admits disproof by a member with a smaller comparison witness.",
+      "credit": "Jaroslav Krizek proposed the inclusion in OEIS A245786. Michel Marcus contributed A216793. The fixed TrureTuring declaration supplies the later disproof.",
+      "motivation": "The conjecture connects integrality of a rational expression in two divisor functions with a strict greatest common divisor record.",
+      "statement": "Suppose $n$ is a positive integer and $k(n)$ is an integer. Must the following inequality hold for every positive integer $m<n$?\n$$\n\\gcd(\\sigma(n),n)>\\gcd(\\sigma(m),m)\n$$",
+      "title": "Jaroslav Krizek’s OEIS A245786 conjecture on greatest common divisor records"
+    },
+    "zh": {
+      "contribution": "Lean 把两条数列的成员条件写成全称蕴涵，可以用满足前提的输入及更小的比较见证否证。",
+      "credit": "Jaroslav Krizek 在 OEIS A245786 提出子数列猜想，Michel Marcus 提交纪录数列 A216793。固定版 TrureTuring 声明给出了后来的否证。",
+      "motivation": "猜想把两个约数函数构成的有理式取整数值的条件，与最大公约数的严格纪录联系起来。",
+      "statement": "设 $n$ 为正整数且 $k(n)$ 为整数。是否对每个小于 $n$ 的正整数 $m$ 都有下列不等式？\n$$\n\\gcd(\\sigma(n),n)>\\gcd(\\sigma(m),m)\n$$",
+      "title": "Jaroslav Krizek 的 OEIS A245786 最大公约数纪录猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-143928-ECFD-KrizekA245786IntegralityGcdRecord",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the denominators and k(n) are defined and there is no smaller positive m. The natural input zero is excluded.",
+    "correspondence": {
+      "conclusion": "For every positive m below n, the gcd of the divisor sum of n with n strictly exceeds the corresponding gcd at m.",
+      "correspondence": "Both OEIS sequences list qualifying positive integers in increasing order, so the requested inclusion is expressed by the universal membership implication.",
+      "definitions": "The first comment links A000005 for the positive divisor count and A000203 for the positive divisor sum. The record condition uses the divisor sum at each input.",
+      "hypotheses": "For each positive natural n, existence of an integer whose rational cast equals k(n) expresses membership in A245786.",
+      "reviewer": "site-review-HQau0u8T92SxWzyYtvu6z5kE3bcVQIPfZjVZs8rJ-MI",
+      "scope": "The target covers the third-comment conjecture. The fourth and fifth comments separately state an inclusion and a bound.",
+      "source_statement": "A245786 NAME and its third COMMENTS entry ask whether the integrality sequence is a subsequence of A216793, whose NAME is quoted in the link title."
+    },
+    "dependencies": "The source links OEIS A000005 and A000203. Lean uses Mathlib ArithmeticFunction.sigma and Nat.gcd.",
+    "domains": "The inputs n and m are positive natural numbers, k(n) is rational, and the integrality witness is an integer.",
+    "nonvacuity": "The OEIS example demonstrates k(672) = 31 and supplies an eligible n with smaller positive comparison inputs.",
+    "preparer": "site-publication-b97192815f8b15aaf61ba830daaf63446ddd50fa",
+    "reviewer": "site-review-HQau0u8T92SxWzyYtvu6z5kE3bcVQIPfZjVZs8rJ-MI",
+    "source_sha256": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2",
+    "target_digest": "1c21aa9113179029ed2230d8259f4d340e546ebdffa470683264501ed9c4be09"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A245786, NAME and COMMENTS, third comment (“Conjecture: Subsequence of A216793.”). The A216793 link in that comment gives the strict gcd record definition. AUTHOR credits Jaroslav Krizek on August 15, 2014.",
+    "path": "README.md",
+    "prior_credit": "Jaroslav Krizek proposed the subsequence conjecture in A245786. Michel Marcus contributed the record sequence A216793 in 2012. The TrureTuring contributors later refuted the full conjecture in the pinned result declaration.",
+    "revision": "b97192815f8b15aaf61ba830daaf63446ddd50fa",
+    "sha256": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2"
+  },
+  "source_digest": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2",
+  "sources": {
+    "README.md": {
+      "sha256": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (∃ z : ℤ,\n      (n : ℚ) / (ArithmeticFunction.sigma 0 n : ℚ) +\n        (ArithmeticFunction.sigma 1 n : ℚ) / (n : ℚ) = (z : ℚ)) →\n    ∀ m : ℕ, 0 < m → m < n →\n      Nat.gcd (ArithmeticFunction.sigma 1 m) m <\n        Nat.gcd (ArithmeticFunction.sigma 1 n) n\n",
+    "state": "preparing",
+    "target_digest": "1c21aa9113179029ed2230d8259f4d340e546ebdffa470683264501ed9c4be09"
+  },
+  "target_id": "proposition"
+}
