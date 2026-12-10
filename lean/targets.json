@@ -24,6 +24,30 @@
           "value": "这个猜想把含有两个约数函数的有理式为整数的条件与最大公约数的严格纪录联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the denominators and k(n) are defined and there is no smaller positive m. The natural input zero is excluded.",
+        "correspondence": {
+          "conclusion": "For every positive m below n, the gcd of the divisor sum of n with n strictly exceeds the corresponding gcd at m.",
+          "correspondence": "Both OEIS sequences list qualifying positive integers in increasing order, so the requested inclusion is expressed by the universal membership implication.",
+          "definitions": "The first comment links A000005 for the positive divisor count and A000203 for the positive divisor sum. The record condition uses the divisor sum at each input.",
+          "hypotheses": "For each positive natural n, existence of an integer whose rational cast equals k(n) expresses membership in A245786.",
+          "reviewer": "site-review-HQau0u8T92SxWzyYtvu6z5kE3bcVQIPfZjVZs8rJ-MI",
+          "scope": "The target covers the third-comment conjecture. The fourth and fifth comments separately state an inclusion and a bound.",
+          "source_statement": "A245786 NAME and its third COMMENTS entry ask whether the integrality sequence is a subsequence of A216793, whose NAME is quoted in the link title."
+        },
+        "dependencies": "The source links OEIS A000005 and A000203. Lean uses Mathlib ArithmeticFunction.sigma and Nat.gcd.",
+        "domains": "The inputs n and m are positive natural numbers, k(n) is rational, and the integrality witness is an integer.",
+        "evidence": {
+          "audit_sha256": "82c21e6fbdf4da276962ca3e3645defe8c01aff5a3b327cbfd42c6070823aad0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "079fd81fbaddc3b8ea007c3b07997de23f3664836fb7baadc2a5c460e0fbd144"
+        },
+        "nonvacuity": "The OEIS example demonstrates k(672) = 31 and supplies an eligible n with smaller positive comparison inputs.",
+        "preparer": "site-publication-b97192815f8b15aaf61ba830daaf63446ddd50fa",
+        "reviewer": "site-review-HQau0u8T92SxWzyYtvu6z5kE3bcVQIPfZjVZs8rJ-MI",
+        "source_sha256": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2",
+        "target_digest": "1c21aa9113179029ed2230d8259f4d340e546ebdffa470683264501ed9c4be09"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "b97192815f8b15aaf61ba830daaf63446ddd50fa",
         "sha256": "89defbc43ecd7b7fcecb8c8f741cf186aad95f71af8918d6d22eb17540931fc2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c21aa9113179029ed2230d8259f4d340e546ebdffa470683264501ed9c4be09"
     }
   }
