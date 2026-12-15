@@ -6,7 +6,7 @@ private lemma sigma_n_product (k : ℕ) :
     ArithmeticFunction.sigma k 275890944 =
       (((((ArithmeticFunction.sigma k (2 ^ 8) * ArithmeticFunction.sigma k (3 ^ 1)) *
         ArithmeticFunction.sigma k (7 ^ 1)) * ArithmeticFunction.sigma k (19 ^ 1)) *
-        ArithmeticFunction.sigma k (37 ^ 1)) * ArithmeticFunction.sigma k (73 ^ 1) := by
+        ArithmeticFunction.sigma k (37 ^ 1)) * ArithmeticFunction.sigma k (73 ^ 1)) := by
   have hn : 275890944 =
       (((((2 ^ 8 * 3 ^ 1) * 7 ^ 1) * 19 ^ 1) * 37 ^ 1) * 73 ^ 1) := by
     norm_num
