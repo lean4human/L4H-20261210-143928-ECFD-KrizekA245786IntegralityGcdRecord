@@ -35,7 +35,6 @@ private lemma tau_n : ArithmeticFunction.sigma 0 275890944 = 288 := by
     ArithmeticFunction.sigma_zero_apply_prime_pow (p := 19) (i := 1) (by norm_num),
     ArithmeticFunction.sigma_zero_apply_prime_pow (p := 37) (i := 1) (by norm_num),
     ArithmeticFunction.sigma_zero_apply_prime_pow (p := 73) (i := 1) (by norm_num)]
-  norm_num
 
 private lemma sigma_m : ArithmeticFunction.sigma 1 142990848 = 571963392 := by
   have hm : 142990848 =
