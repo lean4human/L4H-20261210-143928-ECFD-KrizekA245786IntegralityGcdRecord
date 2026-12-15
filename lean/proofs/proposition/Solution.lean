@@ -55,21 +55,21 @@ private lemma sigma_m : ArithmeticFunction.sigma 1 142990848 = 571963392 := by
   norm_num
 
 private lemma gcd_n : Nat.gcd 919636480 275890944 = 91963648 := by
+  have hsum : 919636480 = 91963648 + 3 * 275890944 := by norm_num
+  have hmul : 275890944 = 3 * 91963648 := by norm_num
   calc
-    Nat.gcd 919636480 275890944 = Nat.gcd 275890944 919636480 := Nat.gcd_comm _ _
-    _ = Nat.gcd (919636480 % 275890944) 275890944 := Nat.gcd_rec _ _
-    _ = Nat.gcd 91963648 275890944 := by
-      rw [show 919636480 % 275890944 = 91963648 by norm_num]
-    _ = Nat.gcd (275890944 % 91963648) 91963648 := Nat.gcd_rec _ _
-    _ = 91963648 := by
-      rw [show 275890944 % 91963648 = 0 by norm_num, Nat.gcd_zero_left]
+    Nat.gcd 919636480 275890944 = Nat.gcd (91963648 + 3 * 275890944) 275890944 :=
+      congrArg (fun a => Nat.gcd a 275890944) hsum
+    _ = Nat.gcd 91963648 275890944 := Nat.gcd_add_mul_right_left 275890944 91963648 3
+    _ = Nat.gcd 91963648 (3 * 91963648) := congrArg (Nat.gcd 91963648) hmul
+    _ = 91963648 := Nat.gcd_mul_left_right 3 91963648
 
 private lemma gcd_m : Nat.gcd 571963392 142990848 = 142990848 := by
+  have hmul : 571963392 = 4 * 142990848 := by norm_num
   calc
-    Nat.gcd 571963392 142990848 = Nat.gcd 142990848 571963392 := Nat.gcd_comm _ _
-    _ = Nat.gcd (571963392 % 142990848) 142990848 := Nat.gcd_rec _ _
-    _ = 142990848 := by
-      rw [show 571963392 % 142990848 = 0 by norm_num, Nat.gcd_zero_left]
+    Nat.gcd 571963392 142990848 = Nat.gcd (4 * 142990848) 142990848 :=
+      congrArg (fun a => Nat.gcd a 142990848) hmul
+    _ = 142990848 := Nat.gcd_mul_left_left 4 142990848
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro hclaim
